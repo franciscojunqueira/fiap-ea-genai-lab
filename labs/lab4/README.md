@@ -1,5 +1,11 @@
 # Lab 4 (Aula 3): orquestrar agentes, a skill e a eval
 
+> **Aviso (30/11/2026).** A partir das próximas turmas, as demonstrações da Aula 3 são **vídeos do dia a dia**: o
+> professor projeta e pausa, e os grupos não rodam nada em aula. Os vídeos deste lab mostram o Claude Code revisando
+> 3 ADRs sozinho e com um subagente por ADR, a skill `escrevendo-adrs` entrando no contexto só depois do pedido, o
+> skill-creator escrevendo uma skill e os casos de teste, e a eval com o juiz, com o critério reescrito no nano. Os
+> comandos `make` abaixo continuam aqui, para o ensaio do professor e para quem quiser refazer em casa.
+
 **Na Aula 3, este lab é uma demonstração do professor.** Os grupos não rodam nada em aula: acompanham a
 tela e respondem no chat. Este README é o roteiro da demonstração e serve para quem quiser rever em casa.
 Não é aula de programação: cada comando abaixo vem com o conceito que ele mostra.

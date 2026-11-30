@@ -1,5 +1,12 @@
 # Lab 5 (Aula 3): o AI gateway e o custo por rota
 
+> **Aviso (30/11/2026).** A partir das próximas turmas, as demonstrações da Aula 3 são **vídeos do dia a dia**: o
+> professor projeta e pausa, e os grupos não rodam nada em aula. Os vídeos deste lab mostram a pessoa de cada
+> departamento digitando a pergunta no Bússola, atrás do gateway simulado, em quatro cenas (residência, cota, cache e
+> apelido), e o Claude Code rodando a conta do custo por rota. A complexidade, a reserva e o registro aparecem só em
+> slide, com o quadro da gravação. Os comandos `make` abaixo continuam aqui, para o ensaio do professor e para quem
+> quiser refazer em casa.
+
 **Na Aula 3, este lab é uma demonstração do professor.** Os grupos não rodam nada em aula: acompanham a
 tela e respondem no chat. Cada comando abaixo vem com o conceito que ele mostra.
 
