@@ -2,7 +2,7 @@
 
 O trabalho final é a única entrega do curso. Ele é feito em grupo e vale os 100 pontos. Não há pitch nem arguição.
 
-**Prazo:** `<DATA>`, no Portal do Aluno.
+**Prazo:** a data está na atividade do trabalho final, no Portal do Aluno.
 
 ## O que é
 
@@ -86,7 +86,7 @@ Façam na ordem. A ordem importa: a rodada sem o guia vem antes de o grupo escre
 | 0 | Operador | abrir o Codespace do repositório do grupo. Se a pasta `integrador/trabalho/` não aparecer no painel de arquivos, rodar no terminal `python3 scripts/atualizar_do_template.py` e responder `s`. Ele só traz os arquivos novos e não mexe no que o grupo escreveu | 5 min |
 | 1 | Todos | ler a seção 1 do `integrador/caso.md` (os fatos S1 a S6) e a tabela de requisitos acima | 15 min |
 | 2 | Autores | no `eval.md`, escrever os casos E1, E2 e E3 e ler os casos E4, E5 e E6, que já vêm prontos. Cada caso tem a pergunta, a resposta esperada e o critério. O critério é escrito **antes** de rodar | 30 min |
-| 3 | Operador e verificador | **rodada 1, sem o guia.** Para cada caso, abrir uma conversa nova e colar o pedido da rodada 1 (abaixo). O verificador lê a resposta e decide, pelo critério, se passou. O operador cola no `eval.md` um trecho da resposta e o "sim" ou "não". Depois, fecha a aba do `eval.md` antes do caso seguinte | 30 min |
+| 3 | Operador e verificador | **rodada 1, sem o guia.** Para cada caso, abrir uma conversa nova e colar o pedido da rodada 1 (abaixo). O verificador lê a resposta e decide, pelo critério, se passou. O operador cola no `eval.md` um trecho da resposta e o "sim" ou "não". Ele fecha a aba do `eval.md` antes de cada caso, inclusive o primeiro | 30 min |
 | 4 | Autores | escrever o `AGENTS.md`, o guia do agente. Usem o que a rodada 1 mostrou: cada falha vira uma regra | 40 min |
 | 5 | Operador e verificador | **rodada 2, com o guia.** O mesmo do passo 3, com o pedido da rodada 2. Também aqui, fechem a aba do `eval.md` antes de cada caso | 30 min |
 | 6 | Autores | se algum caso falhou na rodada 2, mudar o guia e rodar de novo só esse caso (rodada 3). Escrever no `eval.md` o que o guia mudou | 20 min |
