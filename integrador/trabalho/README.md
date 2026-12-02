@@ -56,8 +56,8 @@ pedidos no Claude Code e no Copilot Free (02/12/2026). O Codex não foi testado.
 | Codex | quem tem plano ChatGPT com o Codex | no terminal: `codex` | `/new` |
 
 **A cota.** O trabalho usa cerca de 16 pedidos. O plano gratuito do Copilot tem cota mensal de créditos, que se vê em
-github.com/settings/copilot. No teste do professor (02/12/2026), os pedidos do enunciado gastaram 3% dela. O teste não mediu pedidos a mais, como
-pedir ao agente que escreva o guia ou o mapa. Se a cota acabar, outro
+github.com/settings/copilot. No teste do professor (02/12/2026), os pedidos do enunciado gastaram 3% dela. Pedir ao agente o `mapa.md` inteiro
+gastou 1 crédito a mais, o preço de dois a cinco casos. O rodapé de cada resposta do Copilot mostra os créditos dela. Se a cota acabar, outro
 integrante abre um Codespace do repositório do grupo e continua do mesmo passo. Para isso, ele precisa ser
 colaborador do repositório.
 
@@ -86,11 +86,11 @@ Façam na ordem. A ordem importa: a rodada sem o guia vem antes de o grupo escre
 | 0 | Operador | abrir o Codespace do repositório do grupo. Se a pasta `integrador/trabalho/` não aparecer no painel de arquivos, rodar no terminal `python3 scripts/atualizar_do_template.py` e responder `s`. Ele só traz os arquivos novos e não mexe no que o grupo escreveu | 5 min |
 | 1 | Todos | ler a seção 1 do `integrador/caso.md` (os fatos S1 a S6) e a tabela de requisitos acima | 15 min |
 | 2 | Autores | no `eval.md`, escrever os casos E1, E2 e E3 e ler os casos E4, E5 e E6, que já vêm prontos. Cada caso tem a pergunta, a resposta esperada e o critério. O critério é escrito **antes** de rodar | 30 min |
-| 3 | Operador e verificador | **rodada 1, sem o guia.** Para cada caso, abrir uma conversa nova e colar o pedido da rodada 1 (abaixo). O verificador lê a resposta e decide, pelo critério, se passou. O operador cola no `eval.md` um trecho da resposta e o "sim" ou "não" | 30 min |
+| 3 | Operador e verificador | **rodada 1, sem o guia.** Para cada caso, abrir uma conversa nova e colar o pedido da rodada 1 (abaixo). O verificador lê a resposta e decide, pelo critério, se passou. O operador cola no `eval.md` um trecho da resposta e o "sim" ou "não". Depois, fecha a aba do `eval.md` antes do caso seguinte | 30 min |
 | 4 | Autores | escrever o `AGENTS.md`, o guia do agente. Usem o que a rodada 1 mostrou: cada falha vira uma regra | 40 min |
-| 5 | Operador e verificador | **rodada 2, com o guia.** O mesmo do passo 3, com o pedido da rodada 2 | 30 min |
+| 5 | Operador e verificador | **rodada 2, com o guia.** O mesmo do passo 3, com o pedido da rodada 2. Também aqui, fechem a aba do `eval.md` antes de cada caso | 30 min |
 | 6 | Autores | se algum caso falhou na rodada 2, mudar o guia e rodar de novo só esse caso (rodada 3). Escrever no `eval.md` o que o guia mudou | 20 min |
-| 7 | Autores | preencher o `mapa.md`: o corpo do agente, as três pernas, a perna que o grupo corta, as três decisões de produção e o custo do cérebro | 50 min |
+| 7 | Autores e verificador | preencher o `mapa.md`: o corpo do agente, as três pernas, a perna que o grupo corta, as três decisões de produção e o custo do cérebro. Depois, o verificador confere o mapa com a lista do passo 7 (abaixo) | 60 min |
 | 8 | Operador | o grupo combina, numa frase, a decisão sobre o reprocessamento. Depois, colar o pedido do ADR (abaixo), com a frase do grupo | 10 min |
 | 9 | Verificador e autores | conferir o ADR com a lista do passo 9 (abaixo) e corrigir o que o agente inventou | 30 min |
 | 10 | Todos | preencher `contribuicao.md` e `uso-de-ia.md`. Todos revisam | 15 min |
@@ -103,8 +103,10 @@ São cerca de 5 horas de grupo.
 Troquem o texto entre `< >` pelo do caso, sem os sinais `< >`. Uma conversa nova para cada caso: o que ficou na conversa
 anterior muda a resposta.
 
-Antes de cada caso, fechem os arquivos abertos no editor. O agente pode anexar ao pedido o arquivo aberto, e o
-`eval.md` traz as respostas esperadas.
+Antes de cada caso, fechem os arquivos abertos no editor. O `eval.md` traz as respostas esperadas. No Copilot, o nome do
+arquivo aberto aparece na caixa do chat, antes do pedido, e o agente fica sabendo dele. No teste do professor
+(02/12/2026), com o `eval.md` aberto, o agente abriu o arquivo e copiou a resposta esperada, mesmo com o "não abra
+outros arquivos". O teste foi feito só no Copilot.
 
 **Rodada 1, sem o guia (passo 3):**
 
@@ -131,6 +133,24 @@ Leia .claude/skills/escrevendo-adrs/SKILL.md e siga o fluxo dela. Escreva em doc
 
 O agente pode pedir licença para rodar o validador do ADR (`validar_adr.py`), às vezes várias vezes. Aceitem (no Copilot,
 "Allow Once"). O validador confere só a forma.
+
+## A conferência do mapa (passo 7)
+
+O agente consegue preencher o `mapa.md` inteiro num pedido. No teste do professor (02/12/2026), o mapa ficou razoável,
+mas com uma perna genérica, uma decisão de produção genérica e os exemplos esquecidos no arquivo. O verificador
+responde sim ou não a cada pergunta, tenha o mapa sido escrito pelo grupo ou pelo agente. Cada "não" vira uma correção.
+
+1. Cada peça descreve o agente que o grupo usou, com as ferramentas que ele tinha de fato (por exemplo, ler arquivos e
+   rodar comandos no terminal)?
+2. Cada perna traz um fato do caso (S1 a S6), o chamado 4471 ou uma ferramenta que o agente tinha de fato?
+3. A perna cortada diz como o grupo corta, se o controle é um guia ou uma trava, e o risco que sobra?
+4. Cada linha da seção "Em produção" diz o que o Plantão do SGC faz, e não só o que o requisito pede?
+5. A conta do custo confere? Refaçam uma linha: perguntas por mês × custo por pergunta × câmbio. Depois, dividam pelo
+   orçamento da RC-08.
+6. O cérebro de produção foi escolhido pela conta e também pelo resultado da eval?
+7. Todo fato, requisito e número do mapa está no `caso.md` ou no `eval.md`?
+
+Por fim, apaguem os exemplos do "Plantão do Gestão PJ".
 
 ## A conferência do ADR (passo 9)
 
@@ -173,6 +193,8 @@ do SHA entregue.
   atualização não mexe no texto do grupo. Abram o `mapa.md` do template
   (github.com/franciscojunqueira/fiap-ea-genai-lab/blob/main/integrador/trabalho/mapa.md) e copiem a
   seção "Em produção" para o `mapa.md` do grupo, antes de "O custo do cérebro".
+- **A lista de passos mostra "Read eval.md" num caso.** O agente leu as respostas esperadas, e a execução não vale.
+  Fechem a aba do `eval.md` e rodem o caso de novo, numa conversa nova.
 - **O VS Code abriu em "Restricted Mode".** Na faixa do alto, cliquem em "Manage" e depois em "Trust Folder & Continue".
   Sem isso, o agente não roda comandos.
 - **A resposta parou no meio.** Abrir uma conversa nova antes de a resposta terminar interrompe a resposta. Esperem
