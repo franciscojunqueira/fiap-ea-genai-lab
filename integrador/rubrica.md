@@ -13,7 +13,7 @@ grupo não verificou.
 |---|---|---|---|
 | ADR | 30 | `docs/adr/ADR-NNN-...md` (o ADR do reprocessamento) | Aula 1 (ADR) e Aula 4 (quem assina, a regra de dois) |
 | Eval | 25 | `trabalho/eval.md` | Aulas 1 e 3 (o sensor e a eval) e Aula 4 (a injeção indireta) |
-| Mapa, custo e segurança | 25 | `trabalho/mapa.md` | Aulas 2 e 3 (o mapa do corpo), Aula 3 (o custo) e Aula 4 (a trifecta e os controles) |
+| Mapa, custo e segurança | 25 | `trabalho/mapa.md` | Aulas 2 e 3 (o mapa do corpo), Aula 3 (o custo) e Aula 4 (a trifecta, os controles e as decisões de produção) |
 | Guia | 20 | `trabalho/AGENTS.md` | Aula 1 (o guia) |
 
 Níveis: **Excelente** (90–100% dos pontos), **Bom** (70–89%), **Parcial** (40–69%), **Insuficiente** (0–39%).
@@ -46,9 +46,9 @@ os confere na leitura.
 
 | Nível | Descritor |
 |---|---|
-| Excelente (23–25) | As 11 peças descrevem o Plantão no agente que o grupo usou, e não um agente genérico (por exemplo, as mãos dizem que ferramentas o agente tinha). Cada controle é específico da peça. As três pernas são identificadas com um fato (S5, o chamado 4471 ou uma ferramenta do agente). O grupo diz que perna corta, como corta e o risco que sobra. O grupo distingue o controle que só pede ao modelo (um guia) do que o ambiente garante (uma trava). A conta do custo está certa e comparada à RC-08, e a escolha do cérebro usa a conta e o resultado da eval. |
-| Bom (18–22) | Tudo presente, com um ponto genérico: um controle que serviria para qualquer peça, a perna cortada sem o risco que sobra, ou a escolha do cérebro só pelo custo, sem a eval. |
-| Parcial (10–17) | Peças preenchidas com a definição repetida, ou as três pernas sem fato, ou nenhuma perna cortada. |
+| Excelente (23–25) | As 11 peças descrevem o Plantão no agente que o grupo usou, e não um agente genérico (por exemplo, as mãos dizem que ferramentas o agente tinha). Cada controle é específico da peça. As três pernas são identificadas com um fato (S5, o chamado 4471 ou uma ferramenta do agente). O grupo diz que perna corta, como corta e o risco que sobra. O grupo distingue o controle que só pede ao modelo (um guia) do que o ambiente garante (uma trava). A seção "Em produção" responde às três decisões da Aula 4 com o fato ou o requisito: quem vê o relatório do Risco (RC-02 e S5), onde o modelo roda com dado pessoal (RC-03) e o que a trilha grava (RC-05). A conta do custo está certa e comparada à RC-08, e o cérebro que o grupo usaria em produção é escolhido pela conta e pelo resultado da eval. Quem usou o Copilot Free (o "Copilot Fusion" escolhe o modelo a cada pedido) não escolhe o modelo do trabalho: registra no `eval.md` o modelo de cada rodada e escolhe o cérebro de produção do mesmo jeito, sem perder ponto. |
+| Bom (18–22) | Tudo presente, com um ponto genérico: um controle que serviria para qualquer peça, a perna cortada sem o risco que sobra, uma decisão de produção genérica (que valeria para qualquer agente, sem dizer o que o Plantão faz), ou a escolha do cérebro só pelo custo, sem a eval. |
+| Parcial (10–17) | Peças preenchidas com a definição repetida, ou as três pernas sem fato, ou nenhuma perna cortada, ou a seção "Em produção" que repete o requisito sem dizer o que o Plantão faz. |
 | Insuficiente (0–9) | Sem o mapa, sem as três pernas ou sem a conta do custo. |
 
 ### Guia (20)

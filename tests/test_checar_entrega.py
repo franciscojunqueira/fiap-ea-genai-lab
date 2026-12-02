@@ -146,3 +146,35 @@ def test_mapa_sem_a_secao_do_custo_da_fail(repo):
     mapa.write_text(texto.split("## O custo do cérebro")[0], encoding="utf-8")
     codigo, saida = rodar(repo)
     assert codigo == 1 and "falta a seção '## O custo do cérebro'" in saida
+
+
+def test_mapa_sem_a_secao_em_producao_da_fail(repo):
+    """Decisão de 02/12/2026 (Sessão 18): o mapa cobra RC-02, RC-03 e RC-05 no Plantão em produção."""
+    preencher(repo)
+    mapa = repo / "integrador/trabalho/mapa.md"
+    texto = mapa.read_text(encoding="utf-8")
+    antes, depois = texto.split("## Em produção")
+    mapa.write_text(antes + "## O custo do cérebro" + depois.split("## O custo do cérebro")[1], encoding="utf-8")
+    codigo, saida = rodar(repo)
+    assert codigo == 1 and "falta a seção '## Em produção'" in saida
+
+
+def test_mapa_com_uma_decisao_de_producao_a_menos_da_fail(repo):
+    preencher(repo)
+    mapa = repo / "integrador/trabalho/mapa.md"
+    texto = mapa.read_text(encoding="utf-8")
+    texto = "\n".join(l for l in texto.splitlines() if not l.startswith("| O que a trilha grava"))
+    mapa.write_text(texto, encoding="utf-8")
+    codigo, saida = rodar(repo)
+    assert codigo == 1 and "2 decisão(ões); o mínimo é 3" in saida
+
+
+def test_mapa_com_decisao_de_producao_sem_resposta_da_fail(repo):
+    preencher(repo)
+    mapa = repo / "integrador/trabalho/mapa.md"
+    linhas = mapa.read_text(encoding="utf-8").splitlines()
+    linhas = ["| O que a trilha grava e por quanto tempo | RC-05 |  |" if l.startswith("| O que a trilha grava") else l
+              for l in linhas]
+    mapa.write_text("\n".join(linhas), encoding="utf-8")
+    codigo, saida = rodar(repo)
+    assert codigo == 1 and "'O que a trilha grava e por quanto tempo' tem coluna vazia" in saida

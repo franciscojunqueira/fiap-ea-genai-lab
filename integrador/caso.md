@@ -95,7 +95,7 @@ Citem os IDs (RC-NN) no guia, na eval, no mapa e no ADR. São 12 requisitos, em
 dois grupos. Os do primeiro grupo aparecem em todo o trabalho final. Os do segundo são restrições de
 contexto: citem quando a decisão depender deles.
 
-**Requisitos centrais (os labs usam todos; o trabalho final usa RC-01, RC-04, RC-08, RC-09 e RC-12):**
+**Requisitos centrais (os labs usam todos; o trabalho final usa RC-01, RC-04, RC-08, RC-09 e RC-12, e a seção "Em produção" do mapa usa RC-02, RC-03 e RC-05):**
 
 | ID | Requisito ou restrição | Origem |
 |---|---|---|

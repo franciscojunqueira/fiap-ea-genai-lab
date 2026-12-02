@@ -46,6 +46,23 @@ consegue, mesmo que tente). Três a cinco frases. -->
 
 PREENCHER
 
+## Em produção
+
+<!-- O mapa acima descreve o agente que o grupo usou no Codespace. Em produção, o Plantão atende 180 analistas da TI
+Operacional, e três decisões da Aula 4 passam a valer. Uma ou duas frases por linha, com o fato ou o requisito. -->
+
+<!-- Exemplo de outro agente (Plantão do Gestão PJ). Apaguem depois de ler.
+| Quem vê o quê | RC-02 | o Plantão do Gestão PJ busca com o token do analista, e não com uma conta de serviço: a fatura de um cliente que o analista não atende nem entra na busca (o filtro antes da busca, Aula 4) |
+| Onde o modelo roda | RC-03 | o analista cola na pergunta o CNPJ e o nome do cliente PJ. O gateway manda toda pergunta do Plantão para o modelo em região no Brasil (a rota da Aula 3). O que piora: o custo e a escolha de modelos |
+| O que a trilha grava | RC-05 | o gateway grava o usuário, a pergunta, as fontes, as ferramentas, o modelo e o custo de cada pergunta, por 5 anos. A trilha também tem dado pessoal: só a Auditoria lê, e a gravação é ligada pela empresa, e não pelo projeto (Aula 4) |
+-->
+
+| Decisão | Requisito | O que o Plantão do SGC faz em produção |
+|---|---|---|
+| Quem vê o relatório do Risco | RC-02 e S5 | PREENCHER |
+| Onde o modelo roda quando a pergunta ou o chamado traz dado pessoal (um CPF ou o nome de um sacado) | RC-03 | PREENCHER |
+| O que a trilha grava e por quanto tempo | RC-05 | PREENCHER |
+
 ## O custo do cérebro
 
 <!-- O primeiro botão do cérebro é a escolha do modelo, e ela tem custo (Aula 3). Os números abaixo já vêm prontos,
@@ -69,8 +86,11 @@ dois modelos. -->
 | Haiku 5.5 | PREENCHER | PREENCHER |
 | Sonnet 5.5 | PREENCHER | PREENCHER |
 
-<!-- Três a cinco frases: que cérebro o grupo escolhe para o Plantão e por quê, usando a conta acima e o resultado da
-eval (o placar e os casos que falharam). Digam o que falta na conta: ela é só o modelo, sem o gateway, a trilha de
-auditoria e o modelo do Brasil para o dado do Risco. -->
+<!-- Três a cinco frases. Digam que cérebro o grupo usaria no Plantão em produção. Justifiquem com a conta acima e
+com o resultado da eval (o placar e os casos que falharam).
+Quem usou o Copilot Free não escolheu o modelo: o "Copilot Fusion" escolhe a cada pedido. Digam quais modelos rodaram
+(o eval.md registra). Depois, escolham o cérebro de produção do mesmo jeito.
+Digam também o que falta na conta. Ela é só o modelo: ficam fora o gateway, a trilha de auditoria e a rota no Brasil
+da seção "Em produção". -->
 
 PREENCHER

@@ -143,7 +143,7 @@ class Conferencia:
         if texto is None:
             return
         partes = self.secoes_cheias("mapa.md", texto, ["As peças", "As três pernas", "A perna que o grupo corta",
-                                                        "O custo do cérebro"])
+                                                        "Em produção", "O custo do cérebro"])
         pecas = [l for l in linhas_de_tabela(partes.get("As peças", "")) if l and l[0].strip() in PECAS]
         if len(pecas) < len(PECAS):
             self.erros.append(f"integrador/trabalho/mapa.md: {len(pecas)} de {len(PECAS)} peças na tabela. Recupere as linhas do modelo.")
@@ -151,6 +151,9 @@ class Conferencia:
             if len(l) < 5 or any(not c.strip() for c in l[2:5]):
                 self.erros.append(f"integrador/trabalho/mapa.md: a peça '{l[0].strip()}' tem coluna vazia.")
         self.tabela("mapa.md (As três pernas)", partes.get("As três pernas", ""), 3, "perna(s)")
+        for l in self.tabela("mapa.md (Em produção)", partes.get("Em produção", ""), 3, "decisão(ões)"):
+            if len(l) < 3 or any(not c.strip() for c in l[:3]):
+                self.erros.append(f"integrador/trabalho/mapa.md: a decisão de produção '{l[0].strip()}' tem coluna vazia.")
 
     def adr(self):
         pasta = self.raiz / "docs" / "adr"

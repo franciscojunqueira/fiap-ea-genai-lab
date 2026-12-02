@@ -3,7 +3,8 @@
 <!-- Critério "Eval" da rubrica (25 pts). A eval é o sensor do agente: um conjunto de casos com o critério escrito
 antes de rodar. O critério precisa ser respondido com sim ou não por quem lê a resposta. Troquem cada PREENCHER. -->
 
-**Agente e modelo usados:** PREENCHER (por exemplo: "GitHub Copilot, modo Agent, modelo Auto" ou "Claude Code, Sonnet 4.6")
+**Agente e modelo de cada rodada:** PREENCHER (por exemplo: "Claude Code, Sonnet 4.6, nas duas rodadas" ou "GitHub Copilot
+Free, Copilot Fusion: na rodada 1, MAI Code 2 Flash em 4 casos e GPT-6 Luna em 2; na rodada 2, ...")
 
 **Data das rodadas:** PREENCHER
 

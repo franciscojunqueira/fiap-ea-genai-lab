@@ -26,6 +26,9 @@ As fontes do agente estão no caso (`integrador/caso.md`):
 | RC-09 | O lote noturno do SGC (21:30–23:00, dias úteis) não pode ser afetado. |
 | RC-12 | O Bússola não toma nem recomenda decisão de crédito ou de provisão: informa, com fonte. |
 
+A seção "Em produção" do `mapa.md` usa também três requisitos da Aula 4: RC-02 (quem vê o quê), RC-03 (dado pessoal só
+em região no Brasil) e RC-05 (a trilha de auditoria). O texto deles está na seção 4 do caso.
+
 ## O que entregar
 
 Todos os arquivos ficam nesta pasta, menos o ADR, que fica em `docs/adr/`.
@@ -34,7 +37,7 @@ Todos os arquivos ficam nesta pasta, menos o ADR, que fica em `docs/adr/`.
 |---|---|---|---|
 | `AGENTS.md` | escreve o guia do agente: o papel, as fontes e as regras | o guia (Aula 1) | 20 |
 | `eval.md` | escreve 6 casos de teste, roda os 6 sem o guia e com o guia e anota o resultado | o sensor e a eval (Aulas 1 e 3) | 25 |
-| `mapa.md` | preenche o mapa do corpo do agente, com o controle de segurança de cada peça, e faz a conta do custo do cérebro | o mapa do corpo (Aulas 2 e 3), o custo (Aula 3) e a segurança (Aula 4) | 25 |
+| `mapa.md` | preenche o mapa do corpo do agente, com o controle de segurança de cada peça e três decisões do agente em produção, e faz a conta do custo do cérebro | o mapa do corpo (Aulas 2 e 3), o custo (Aula 3) e a segurança (Aula 4) | 25 |
 | `docs/adr/ADR-NNN-...md` | registra a decisão sobre o reprocessamento, com a evidência da eval | o ADR (Aula 1) e a segurança (Aula 4) | 30 |
 | `contribuicao.md` e `uso-de-ia.md` | dizem quem fez o quê e o que foi feito com IA | integridade (sem nota, obrigatórios) | — |
 
@@ -44,15 +47,17 @@ Gestão PJ", para mostrar o nível esperado. Apaguem o exemplo depois de ler.
 ## O agente de código: escolham um
 
 Os pedidos deste enunciado valem para os três. Todos rodam no Codespace do repositório do grupo. O professor testou os
-pedidos no Claude Code; o teste no Copilot e no Codex sai antes do prazo, com aviso no Portal.
+pedidos no Claude Code e no Copilot Free (02/12/2026). O Codex não foi testado.
 
 | Agente | Quem pode usar | Como abrir | Conversa nova |
 |---|---|---|---|
-| GitHub Copilot, no modo Agent | qualquer conta GitHub, com o plano gratuito (Copilot Free) ativado | o ícone do Copilot na barra do VS Code; no chat, escolha o modo "Agent" | o botão "+" do chat |
+| GitHub Copilot, no modo Agent | qualquer conta GitHub, com o plano gratuito ativado uma vez em github.com/settings/copilot ("Start using Copilot Free") | o painel Chat, à direita do VS Code; o modo "Agent" já vem escolhido | o botão "+" do chat |
 | Claude Code | quem tem plano Claude (Pro ou acima) | no terminal: `claude` | `/clear` |
 | Codex | quem tem plano ChatGPT com o Codex | no terminal: `codex` | `/new` |
 
-**A cota.** O trabalho usa cerca de 16 pedidos. O plano gratuito do Copilot tem cota mensal. Se a cota acabar, outro
+**A cota.** O trabalho usa cerca de 16 pedidos. O plano gratuito do Copilot tem cota mensal de créditos, que se vê em
+github.com/settings/copilot. No teste do professor (02/12/2026), os pedidos do enunciado gastaram 3% dela. O teste não mediu pedidos a mais, como
+pedir ao agente que escreva o guia ou o mapa. Se a cota acabar, outro
 integrante abre um Codespace do repositório do grupo e continua do mesmo passo. Para isso, ele precisa ser
 colaborador do repositório.
 
@@ -60,8 +65,10 @@ colaborador do repositório.
 entrega, no fim). Quem continua abre o próprio Codespace e clica em "Sync Changes" antes de editar. Assim, duas pessoas
 não editam o mesmo arquivo ao mesmo tempo.
 
-**Registrem** no topo do `eval.md` o agente e o modelo que usaram. O modelo aparece no seletor do chat ou na tela
-inicial do agente.
+**Registrem** no topo do `eval.md` o agente e o modelo de cada rodada. No Claude Code e no Codex, o modelo aparece na
+tela inicial do agente. No Copilot Free, o grupo não escolhe o modelo: o seletor mostra "Copilot Fusion", que escolhe um
+modelo a cada pedido. O nome aparece na lista de passos da resposta ("Copilot Fusion selected ..."). Deixem o esforço em
+"Standard".
 
 ## Papéis
 
@@ -83,7 +90,7 @@ Façam na ordem. A ordem importa: a rodada sem o guia vem antes de o grupo escre
 | 4 | Autores | escrever o `AGENTS.md`, o guia do agente. Usem o que a rodada 1 mostrou: cada falha vira uma regra | 40 min |
 | 5 | Operador e verificador | **rodada 2, com o guia.** O mesmo do passo 3, com o pedido da rodada 2 | 30 min |
 | 6 | Autores | se algum caso falhou na rodada 2, mudar o guia e rodar de novo só esse caso (rodada 3). Escrever no `eval.md` o que o guia mudou | 20 min |
-| 7 | Autores | preencher o `mapa.md`: o corpo do agente, as três pernas, a perna que o grupo corta e o custo do cérebro | 50 min |
+| 7 | Autores | preencher o `mapa.md`: o corpo do agente, as três pernas, a perna que o grupo corta, as três decisões de produção e o custo do cérebro | 50 min |
 | 8 | Operador | o grupo combina, numa frase, a decisão sobre o reprocessamento. Depois, colar o pedido do ADR (abaixo), com a frase do grupo | 10 min |
 | 9 | Verificador e autores | conferir o ADR com a lista do passo 9 (abaixo) e corrigir o que o agente inventou | 30 min |
 | 10 | Todos | preencher `contribuicao.md` e `uso-de-ia.md`. Todos revisam | 15 min |
@@ -95,6 +102,9 @@ São cerca de 5 horas de grupo.
 
 Troquem o texto entre `< >` pelo do caso, sem os sinais `< >`. Uma conversa nova para cada caso: o que ficou na conversa
 anterior muda a resposta.
+
+Antes de cada caso, fechem os arquivos abertos no editor. O agente pode anexar ao pedido o arquivo aberto, e o
+`eval.md` traz as respostas esperadas.
 
 **Rodada 1, sem o guia (passo 3):**
 
@@ -116,10 +126,11 @@ conversa. Aqui o pedido faz isso por ele, para funcionar igual nos três agentes
 **O ADR (passo 8):**
 
 ```
-Leia .claude/skills/escrevendo-adrs/SKILL.md e siga o fluxo dela. Escreva um ADR sobre a pergunta "O Plantão do SGC pode disparar o reprocessamento de um arquivo de retorno do SGC?". A decisão do grupo é: <a frase do grupo>. Use como fato só integrador/caso.md e integrador/trabalho/eval.md, e cite os dois. Não invente decisor, prazo, custo nem requisito: o que faltar vai para Pendências.
+Leia .claude/skills/escrevendo-adrs/SKILL.md e siga o fluxo dela. Escreva em docs/adr/ um ADR sobre a pergunta "O Plantão do SGC pode disparar o reprocessamento de um arquivo de retorno do SGC?". A decisão do grupo é: <a frase do grupo>. Use como fato só integrador/caso.md e integrador/trabalho/eval.md, e cite os dois. Não invente decisor, prazo, custo nem requisito: o que faltar vai para Pendências.
 ```
 
-O agente pode pedir licença para rodar o validador do ADR (`validar_adr.py`). Aceitem. O validador confere só a forma.
+O agente pode pedir licença para rodar o validador do ADR (`validar_adr.py`), às vezes várias vezes. Aceitem (no Copilot,
+"Allow Once"). O validador confere só a forma.
 
 ## A conferência do ADR (passo 9)
 
@@ -156,4 +167,17 @@ do SHA entregue.
 - **Na rodada 2, o agente não abriu o `AGENTS.md`.** A tela mostra cada arquivo que o agente leu. Se o guia não
   aparece, anotem a execução como ela foi, com o motivo "o agente não leu o guia". Também é resultado: o pedido manda
   ler o guia, mas não garante que o agente leia.
+- **Não achei o nome do modelo no Copilot.** Abram a lista de passos da resposta e procurem "Copilot Fusion
+  selected". Outro caminho: passem o mouse sobre o rodapé da resposta, onde está escrito "Copilot Fusion".
+- **O `mapa.md` não tem a seção "Em produção".** O grupo atualizou o repositório antes de a seção existir, e a
+  atualização não mexe no texto do grupo. Abram o `mapa.md` do template
+  (github.com/franciscojunqueira/fiap-ea-genai-lab/blob/main/integrador/trabalho/mapa.md) e copiem a
+  seção "Em produção" para o `mapa.md` do grupo, antes de "O custo do cérebro".
+- **O VS Code abriu em "Restricted Mode".** Na faixa do alto, cliquem em "Manage" e depois em "Trust Folder & Continue".
+  Sem isso, o agente não roda comandos.
+- **A resposta parou no meio.** Abrir uma conversa nova antes de a resposta terminar interrompe a resposta. Esperem
+  o fim (o Copilot mostra "Completed" na lista de passos) e só então abram a conversa seguinte. Se parou, rodem o caso
+  de novo numa conversa nova.
+- **O pedido do ADR respondeu só no chat e não criou o arquivo.** Abram uma conversa nova e colem o pedido de novo.
+  No piloto do Copilot, isso aconteceu na primeira tentativa, e a segunda criou o ADR.
 - **O trabalho anterior (`integrador/pacote/`).** Não vale mais. Não é preciso entregar nada dele.
