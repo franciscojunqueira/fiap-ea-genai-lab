@@ -108,10 +108,9 @@ produção, quem aprova se identifica (SSO) com uma credencial que o agente não
 
 ## No trabalho final
 
-O `make trabalho` põe na seção "Contrato MCP" do `integrador/pacote/01-design.md` uma tabela de três
-linhas: as duas tools do Mini-ERP desta demonstração e uma tool `sgc:` em que o grupo completa só duas
-células, quem aprova e se reprocessar é idempotente, com os fatos do SGC do caso (`integrador/caso.md`,
-seção 1, fato S4). Os passos estão em `integrador/atividades.md`.
+A pergunta desta demonstração volta no trabalho final (`integrador/trabalho/README.md`): quem aprova uma escrita no
+SGC e o que acontece se o reprocessamento rodar duas vezes (fato S4 do `integrador/caso.md`). O ADR do trabalho
+decide se o agente pode disparar o reprocessamento.
 
 ## Refazer em casa (opcional, sem nota)
 

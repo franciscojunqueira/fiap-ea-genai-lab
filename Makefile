@@ -5,7 +5,7 @@
         lab4-orquestrar lab4-orquestrar-replay lab4-skill lab4-skill-replay lab4-eval lab4-juiz lab4-replay lab5-gateway lab5-gateway-replay lab5-tco \
         lab6-ataque lab6-replay lab6-acl-prompt lab6-pedacos \
         lab1-check lab2-check lab3-check lab4-check lab5-check lab6-check \
-        legado pacote-check trabalho trabalho-adr trabalho-entregar
+        legado
 
 RUN := uv run --quiet
 SKILLS := $(wildcard .agents/skills/*)
@@ -50,8 +50,8 @@ lab2: ## Lab 2 (Aula 2): prepara o config e confere o login do operador
 	@$(RUN) python labs/lab2/preparar.py
 lab2-rodar: ## Lab 2: roda as 10 perguntas (PIPELINE=rag | agentica | contexto; CLI=codex opcional)
 	@$(RUN) python labs/lab2/rodar.py $(PIPELINE) $(if $(CLI),--cli $(CLI))
-lab2-check: ## Lab 2: não tem check (as respostas vão no chat; os números, no trabalho final)
-	@echo "O Lab 2 não tem check: respondam às 3 perguntas do labs/lab2/README.md. Os números vão para o 01-design.md do trabalho final (make trabalho)."
+lab2-check: ## Lab 2: não tem check (as respostas vão no chat)
+	@echo "O Lab 2 não tem check: respondam às 3 perguntas do labs/lab2/README.md. O trabalho final está em integrador/trabalho/README.md."
 lab2-replay: ## Lab 2, plano B: copia as execuções gravadas (cota esgotada)
 	@$(RUN) python labs/lab2/usar_replay.py
 lab3: ## Lab 3 (Aula 2): prepara o contrato e a descrição do grupo
@@ -105,14 +105,3 @@ atualizar: ## Traz do repositório-template os labs novos e as correções, sem 
 legado: ## Roda um ciclo do SGC, o legado do projeto integrador (não usa modelo)
 	@$(RUN) python integrador/scripts/demo_legado.py
 
-trabalho: ## Trabalho final: prepara o pacote (01-design.md e os resultados das demonstrações em 02, 03 e 04) e mostra os números do Lab 2
-	@$(RUN) python integrador/scripts/trabalho.py preparar
-
-trabalho-adr: ## Trabalho final: o agente escreve um ADR do grupo (TEMA=sgc | modelo DECISAO="uma frase com a decisão")
-	@$(RUN) python integrador/scripts/trabalho.py adr
-
-trabalho-entregar: ## Trabalho final: confere, faz commit e push e mostra o link e o SHA para o Portal
-	@$(RUN) python integrador/scripts/trabalho.py entregar
-
-pacote-check: ## Confere a estrutura do trabalho final (o pacote do integrador)
-	@$(RUN) python integrador/scripts/checar_entrega.py final

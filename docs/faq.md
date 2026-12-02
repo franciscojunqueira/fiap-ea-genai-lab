@@ -64,23 +64,22 @@ confira se rodou pelo `make mcp`, que já libera a URL do Codespace.
 
 ## Projeto integrador
 
-**O `make pacote-check` diz que o ADR cita um RC que não existe.** Os requisitos vão de RC-01 a RC-12, na
-seção 4 de `integrador/caso.md`. Um ID fora disso foi inventado pelo agente: troquem pelo requisito certo.
+**O ADR do trabalho cita um RC que não existe.** Os requisitos vão de RC-01 a RC-12, na seção 4 de
+`integrador/caso.md`. Um ID fora disso foi inventado pelo agente: troquem pelo requisito certo.
 
-**O check deu PASS. Está certo?** O PASS confere a forma: arquivos, tabelas, requisitos RC-NN que existem,
-ADR no padrão. Se as afirmações são verdadeiras, quem confere é o verificador do grupo, e quem avalia
-é a rubrica.
+**O validador do ADR deu PASS. Está certo?** O PASS confere a forma. Se as afirmações são verdadeiras, quem confere é
+o verificador do grupo (a lista do passo 9 de `integrador/trabalho/README.md`), e quem avalia é a rubrica.
 
 **Posso corrigir os bugs do SGC?** Não. O legado fica como está: as dívidas fazem parte do caso.
 Para executá-lo, use `make legado`.
 
 **`make lab2` não existe (ou o lab novo não apareceu).** O repositório do grupo nasceu do template antes
 de o lab existir. Rode `make atualizar`: ele traz só os arquivos do professor e lista o que mudou; os
-do grupo (AGENTS.md, specs, decisões, ADRs, pacote) ficam. Se nem o `make atualizar` existir, rode a
+do grupo (AGENTS.md, specs, decisões, ADRs, o trabalho final) ficam. Se nem o `make atualizar` existir, rode a
 linha do fim de `labs/lab2/README.md` (no repositório-template). O `make atualizar` já faz o commit; depois falta só o `git push`.
 
 **O professor avisou uma correção no caso ou na rubrica. Como trago?** Siga o passo "Versão que
-vale" em `integrador/atividades.md` (`git fetch template` e `git checkout template/main -- …`).
+vale": rodem `make atualizar`. Ele traz o caso e a rubrica novos e não toca no que o grupo escreveu.
 
-**Onde entrego?** No Portal do Aluno da FIAP, na atividade correspondente: o link do repositório do
-grupo e o SHA do commit (`git rev-parse HEAD`).
+**Onde entrego?** No Portal do Aluno da FIAP, na atividade do trabalho final: o link do repositório do grupo e o SHA do
+commit (`git rev-parse HEAD`). O passo a passo está em `integrador/trabalho/README.md`.

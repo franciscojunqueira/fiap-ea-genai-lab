@@ -34,8 +34,8 @@ boletos em aberto e um relatório de inadimplência diário com cerca de 60 mil 
 
 A documentação do SGC é de 2019 e está incompleta. Parte do que ela diz não é verdade: o README cita
 Python 2.7, Oracle e um webservice, e o código usa Python 3, SQLite e arquivos. Um levantamento do código,
-conferido pelo professor, mostrou os fatos abaixo. Usem estes fatos no ADR sobre o acesso ao SGC e no
-contrato MCP, e citem "caso.md, fato S1" (ou S2, S3...). O código está em `integrador/legado/`, e o
+conferido pelo professor, mostrou os fatos abaixo. Usem estes fatos no trabalho final (o guia, a eval e o
+ADR), e citem "caso.md, fato S1" (ou S2, S3...). O código está em `integrador/legado/`, e o
 `make legado` roda um ciclo do SGC, para quem quiser conferir.
 
 | # | Fato | Onde está no código | Por que importa para o Bússola |
@@ -67,8 +67,8 @@ capacidades:
 3. **Agir com aprovação**: executar poucas operações de escrita (por exemplo, reprocessar um
    arquivo de retorno do SGC ou registrar um alerta no Gestão PJ), sempre com aprovação humana.
 
-O projeto integrador de cada grupo é **a arquitetura do Bússola**: decisões, design, qualidade,
-economia e segurança, entregues no trabalho final, depois da Aula 4.
+O trabalho final de cada grupo é um agente pequeno do Bússola, o Plantão do SGC: o guia, a eval, o mapa
+do corpo com o custo e a segurança, e um ADR, entregues depois da Aula 4.
 
 ## 3. Os três departamentos
 
@@ -91,11 +91,11 @@ Regulado), salvo exceção registrada. Um analista de TI Operacional não vê o 
 
 ## 4. Requisitos e restrições do caso
 
-Citem os IDs (RC-NN) na tabela de requisitos dos ADRs e na rastreabilidade. São 12 requisitos, em
+Citem os IDs (RC-NN) no guia, na eval, no mapa e no ADR. São 12 requisitos, em
 dois grupos. Os do primeiro grupo aparecem em todo o trabalho final. Os do segundo são restrições de
 contexto: citem quando a decisão depender deles.
 
-**Requisitos centrais (o trabalho final usa todos):**
+**Requisitos centrais (os labs usam todos; o trabalho final usa RC-01, RC-04, RC-08, RC-09 e RC-12):**
 
 | ID | Requisito ou restrição | Origem |
 |---|---|---|
@@ -133,7 +133,7 @@ arquitetura**; programa de compliance e comitês são tema do curso de Governan�
 Não há, em 12/10/2026, norma do BCB específica sobre IA generativa em instituições financeiras:
 valem as regras gerais acima.
 
-O trabalho final usa só as duas normas da tabela. O PL 2338/2023 (marco da IA) ainda não é lei, e o EU
+Os labs usam só as duas normas da tabela. O PL 2338/2023 (marco da IA) ainda não é lei, e o EU
 AI Act não se aplica, porque a TechCorp não opera na União Europeia. Os dois estão no Radar do curso.
 
 ## 6. O que fica fora

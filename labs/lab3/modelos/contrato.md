@@ -1,7 +1,7 @@
 # Lab 3: contrato MCP das tools de ajuste de estoque
 
 <!-- Do grupo (autores e relator). Linhas que começam com '<' são instruções: substituam e apaguem.
-A tabela vai para a seção "Contrato MCP" de integrador/pacote/01-design.md (trabalho final). -->
+Exercício da demonstração; não faz parte do trabalho final. -->
 
 ## Contrato
 

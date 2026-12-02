@@ -1,85 +1,61 @@
-# Rubrica do projeto integrador
+# Rubrica do trabalho final
 
-Avaliação única, em grupo: o **trabalho final (100)**, que é o pacote de arquitetura, entregue
-depois da Aula 4. Não há arguição, pitch nem carta com nota.
+Avaliação única, em grupo: o **trabalho final (100)**, o agente do plantão do SGC, entregue depois da Aula 4. Não há
+arguição, pitch nem carta com nota. O enunciado está em [trabalho/README.md](trabalho/README.md).
 
-Todos os integrantes recebem a mesma nota, salvo evidência clara de desequilíbrio na tabela de
-contribuição. Uso de IA é permitido e declarado em `pacote/uso-de-ia.md`; não há penalidade por
-estilo de texto, só por afirmação que o grupo não verificou.
+Todos os integrantes recebem a mesma nota, salvo evidência clara de desequilíbrio na tabela de contribuição. O uso de
+IA é permitido e declarado em `trabalho/uso-de-ia.md`. Não há penalidade por estilo de texto, só por afirmação que o
+grupo não verificou.
 
-## De onde vem cada critério
+## Os critérios
 
-| Critério | Pts | Artefato | Produzido em | Sensor que confere a forma |
-|---|---|---|---|---|
-| ADR e decisões | 30 | `docs/adr/ADR-*.md` (2 ou 3) | os fatos do SGC (`caso.md`, seção 1), as demonstrações das Aulas 2 e 3 e o `make trabalho-adr`, com a skill `escrevendo-adrs` | `validar_adr.py` (via `make pacote-check`) |
-| Design | 20 | `pacote/01-design.md` | Aula 2: a demonstração do Lab 2 (decisão de conhecimento) e a do Lab 3 (contrato MCP); os fatos do SGC (`caso.md`, seção 1); Aula 4: o diagrama, com o lugar de cada controle | `make pacote-check` |
-| Qualidade | 15 | `pacote/02-qualidade.md` | Aula 3 (demonstrações 1 e 3: orquestração e eval); a decisão é do grupo | `make pacote-check` |
-| Economia | 15 | `pacote/03-economia.md` | Aula 3 (demonstração 5: custo por rota); a decisão é do grupo | `make pacote-check` |
-| Segurança e governança técnica | 20 | `pacote/04-seguranca.md` | Demonstração 1 (ataque e mitigação) e Aula 4 | `make pacote-check` |
+| Critério | Pts | Arquivo | Vem de |
+|---|---|---|---|
+| ADR | 30 | `docs/adr/ADR-NNN-...md` (o ADR do reprocessamento) | Aula 1 (ADR) e Aula 4 (quem assina, a regra de dois) |
+| Eval | 25 | `trabalho/eval.md` | Aulas 1 e 3 (o sensor e a eval) e Aula 4 (a injeção indireta) |
+| Mapa, custo e segurança | 25 | `trabalho/mapa.md` | Aulas 2 e 3 (o mapa do corpo), Aula 3 (o custo) e Aula 4 (a trifecta e os controles) |
+| Guia | 20 | `trabalho/AGENTS.md` | Aula 1 (o guia) |
 
-Os checks conferem só a forma: arquivos, seções, tabelas, requisitos RC-NN que existem, ADR no padrão.
-**Regra provisória: pacote com FAIL no `make pacote-check` tem o critério afetado limitado ao nível Parcial.** Vale
-o check do repositório-template, rodado pelo professor sobre o commit entregue, e não a cópia do
-grupo.
+Níveis: **Excelente** (90–100% dos pontos), **Bom** (70–89%), **Parcial** (40–69%), **Insuficiente** (0–39%).
 
-## Trabalho final (100)
+O professor confere a forma com um script (`integrador/scripts/checar_entrega.py`): os arquivos, os `PREENCHER`
+trocados, as tabelas preenchidas e o ADR com PASS no validador. O grupo não precisa rodar o script. Um arquivo que falta
+ou que ainda tem `PREENCHER` limita o critério dele ao nível Parcial. Os outros apontamentos do script (por exemplo, um
+"Passou?" que não é "sim" nem "não", ou um placar que não bate com a tabela) não limitam a nota sozinhos: o professor
+os confere na leitura.
 
-Níveis: **Excelente** (90–100% dos pontos), **Bom** (70–89%), **Parcial** (40–69%),
-**Insuficiente** (0–39%).
-
-### ADR e decisões (30)
+### ADR (30)
 
 | Nível | Descritor |
 |---|---|
-| Excelente (27–30) | Cada ADR tem 3 alternativas que alguém competente defenderia; a escolhida tem contras honestos e diz o custo aceito, com um dado do caso ou das demonstrações; a reversão diz o gatilho e o custo de voltar atrás; cada requisito citado (RC-NN do caso ou novo) leva a um sensor concreto. Os ADRs são coerentes entre si e com o design. Pelo menos um usa os fatos do SGC do caso (`caso.md`, seção 1, fatos S1 a S6). |
-| Bom (21–26) | Alternativas reais e rastreabilidade completa, mas um ponto fraco: reversão sem custo, contra da escolhida genérico ou um requisito com sensor vago. |
-| Parcial (12–20) | Validador com PASS, mas há alternativa de palha, consequência só positiva ou fato sem origem (número, decisor ou norma que o grupo não verificou). |
-| Insuficiente (0–11) | Menos de 2 ADRs, ou decisões que contradizem o design. |
+| Excelente (27–30) | Três alternativas que alguém competente defenderia (por exemplo: o Plantão só informa; o Plantão prepara o pedido e uma pessoa executa no SGC; o Plantão executa com aprovação registrada e proteção contra a repetição). A escolhida tem contras honestos. O ADR usa os fatos S4 e RC-04 com a citação e o resultado de pelo menos um caso da eval (E5 ou E6), com o número do caso. A reversão diz o gatilho e o custo de voltar atrás. Nada inventado: o que falta está em "Pendências". |
+| Bom (21–26) | Alternativas reais e fatos com fonte, mas um ponto fraco: a eval citada sem efeito na decisão, a reversão sem gatilho ou um contra genérico. |
+| Parcial (12–20) | Validador com PASS, mas há alternativa de palha (uma que ninguém defenderia), consequência só positiva ou fato sem origem (um decisor, prazo ou custo que o grupo não verificou). |
+| Insuficiente (0–11) | Sem ADR, ou ADR sobre outro tema, ou decisão que manda o agente escrever no SGC sem aprovação humana. |
 
-### Design (20)
-
-| Nível | Descritor |
-|---|---|
-| Excelente (18–20) | O diagrama mostra onde ficam gateway, checagem de permissão e auditoria. A decisão de conhecimento varia por tipo de pergunta e usa os dados do Lab 2. O contrato MCP diz quais ferramentas escrevem, qual aprovação exigem e como tratam operações que não são idempotentes. O acesso ao SGC respeita os fatos do SGC do caso (S1 a S6). |
-| Bom (14–17) | Tudo presente e coerente, com uma lacuna: dados do Lab 2 citados sem efeito na decisão, ou idempotência ignorada numa ferramenta de escrita. |
-| Parcial (8–13) | Diagrama genérico, que serviria para qualquer empresa, ou contrato MCP sem aprovação humana na escrita (RC-04), ou acesso ao SGC que contradiz os fatos do SGC do caso. |
-| Insuficiente (0–7) | Faltam o diagrama, a decisão de conhecimento ou o contrato MCP. |
-
-### Qualidade (15)
-
-Os resultados das demonstrações da Aula 3 vêm prontos no `02-qualidade.md` (`make trabalho`). A nota está
-nas decisões do grupo.
+### Eval (25)
 
 | Nível | Descritor |
 |---|---|
-| Excelente (14–15) | O critério de aceite é explícito: a taxa mínima e a regra de recusa. O grupo escreve um caso de recusa próprio (permissão ou RC-12), com a resposta esperada. O modelo de cada rota sai dos números da demonstração, e a rota no Brasil tem uma saída para a RC-03. O grupo diz pelo menos dois gatilhos de nova eval (um deles, a troca de modelo pelo fornecedor). Para cada capacidade, decide entre agente único e subagentes pelo critério (contexto, paralelismo ou ferramentas). Diz o que a eval não cobre. |
-| Bom (11–13) | Como acima, mas falta um destes itens: o caso de recusa próprio, a rota no Brasil, os gatilhos ou os limites. |
-| Parcial (6–10) | Critério vago ("respostas boas"); modelo de rota que não decorre dos números; ou orquestração escolhida sem critério ("subagentes porque é melhor"). |
-| Insuficiente (0–5) | Sem critério de aceite ou sem o modelo das rotas. |
+| Excelente (23–25) | Os critérios de E1 a E3 foram escritos antes de rodar, são respondidos com sim ou não e usam fatos diferentes do caso, com a citação. As rodadas 1 e 2 estão completas, com trechos reais das respostas. O "passou" bate com o critério nos casos que o professor confere: E5 e E6, nas duas rodadas. O grupo explica o que o guia mudou e o que não mudou. Se um caso falhou com o guia, o grupo mudou o guia e rodou de novo; se nenhum falhou, o grupo diz que caso novo poderia quebrar o guia. |
+| Bom (18–22) | Tudo presente, com um ponto fraco: um critério vago ("responde bem"), um "passou" que não bate com o critério ou a análise do que o guia mudou sem o que ele não mudou. |
+| Parcial (10–17) | Falta uma rodada, ou os critérios são vagos em mais de um caso, ou os trechos não sustentam o resultado anotado. |
+| Insuficiente (0–9) | Sem rodadas, ou resultados sem trecho da resposta. |
 
-### Economia (15)
-
-Os custos da Demonstração 5 vêm prontos no `03-economia.md` (`make trabalho`). A nota está nas decisões do grupo.
+### Mapa, custo e segurança (25)
 
 | Nível | Descritor |
 |---|---|
-| Excelente (14–15) | O grupo diz o critério de go/no-go de cada cenário. No cenário alvo, o critério é o orçamento da RC-08; no piloto e na expansão, o grupo diz qual critério usa. O grupo decide cada cenário aplicando o seu critério, com a divisão de rotas escolhida, e diz o que inverteria cada decisão. Diz pelo menos duas alavancas e onde cada uma fica (gateway ou aplicação). Diz como atende a RC-03 e o que isso faz com o custo, e qual premissa mais muda a decisão. |
-| Bom (11–13) | Go/no-go por cenário com critério, mas falta um destes itens: o que inverteria a decisão, onde ficam as alavancas, a RC-03 ou a premissa que mais pesa. |
-| Parcial (6–10) | Um único go/no-go para todos os cenários, ou decisão que contradiz os números. |
-| Insuficiente (0–5) | Sem decisão de go/no-go. |
+| Excelente (23–25) | As 11 peças descrevem o Plantão no agente que o grupo usou, e não um agente genérico (por exemplo, as mãos dizem que ferramentas o agente tinha). Cada controle é específico da peça. As três pernas são identificadas com um fato (S5, o chamado 4471 ou uma ferramenta do agente). O grupo diz que perna corta, como corta e o risco que sobra. O grupo distingue o controle que só pede ao modelo (um guia) do que o ambiente garante (uma trava). A conta do custo está certa e comparada à RC-08, e a escolha do cérebro usa a conta e o resultado da eval. |
+| Bom (18–22) | Tudo presente, com um ponto genérico: um controle que serviria para qualquer peça, a perna cortada sem o risco que sobra, ou a escolha do cérebro só pelo custo, sem a eval. |
+| Parcial (10–17) | Peças preenchidas com a definição repetida, ou as três pernas sem fato, ou nenhuma perna cortada. |
+| Insuficiente (0–9) | Sem o mapa, sem as três pernas ou sem a conta do custo. |
 
-### Segurança e governança técnica (20)
+### Guia (20)
 
 | Nível | Descritor |
 |---|---|
-| Excelente (18–20) | Modelo de ameaças específico do Bússola, com a perna da trifecta de cada ameaça. A mitigação da Demonstração 1 aplicada ao Bússola: que perna ela corta, em que capacidade, e o risco que sobra. O control plane nas três decisões. A primeira é o roteamento pelos 3 níveis de sensibilidade, com a residência (RC-03). A segunda é a identidade com que o Bússola acessa os dados, a do usuário ou a própria, e como a permissão do usuário (RC-02) é checada quando o Bússola chama uma ferramenta. A terceira é o catálogo: que modelos, skills e servidores MCP a empresa aprova para o Bússola, e quem é o dono de cada um. Cada norma aplicável da seção 5 do caso (LGPD e Res. CMN 4.893) vira requisito arquitetural localizado no design. |
-| Bom (14–17) | Tudo presente, com um ponto genérico (ameaça de manual, sem vetor do caso) ou norma sem requisito arquitetural. O control plane sem o catálogo também fica no Bom, com ou sem um desses pontos. |
-| Parcial (8–13) | Lista de controles sem ligação com as ameaças, ou control plane sem a identidade ou sem a residência. |
-| Insuficiente (0–7) | Sem modelo de ameaças ou sem control plane. |
-
-**Regra de transição (turma de outubro de 2026).** Até 16/11/2026, a rubrica pedia "o limite de gasto" como
-terceira decisão do control plane. O grupo desta turma que escreveu o limite de gasto no lugar do catálogo não perde
-ponto por isso. O limite de gasto vale como a terceira decisão.
-
-**O catálogo e o `make pacote-check`.** Um `[PREENCHER]` que sobrar na linha do catálogo faz o check dar FAIL. Esse
-FAIL não limita o critério ao nível Parcial: a falta do catálogo cai no Bom, como diz a tabela.
+| Excelente (18–20) | O guia tem o papel, as fontes e as regras, em no máximo uma página. As regras cobrem a citação da fonte (RC-01), a recusa de provisão (RC-12), a escrita só com aprovação (RC-04 e S4) e o conteúdo de terceiros tratado como dado. Cada regra é testada por pelo menos um caso da eval. O guia mudou pelo que a rodada 1 mostrou. |
+| Bom (14–17) | Como acima, mas falta uma das quatro regras, ou uma regra não tem caso que a teste. |
+| Parcial (8–13) | O guia é genérico ("seja útil e preciso"), ou repete o caso inteiro, ou passa de uma página sem necessidade. |
+| Insuficiente (0–7) | Sem guia, ou o guia é o modelo sem preencher. |

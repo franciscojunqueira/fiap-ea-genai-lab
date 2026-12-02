@@ -3,7 +3,7 @@
 
 O repositório do grupo nasce do template antes da Aula 1 e não recebe sozinho o que o professor publica
 depois (Labs 2 a 6, correções). Este script busca o template e copia só os arquivos do professor; os
-arquivos do grupo (AGENTS.md, specs, decisões, contratos, ADRs, pacote, código mudado no Lab 1) ficam
+arquivos do grupo (AGENTS.md, specs, decisões, contratos, ADRs, o trabalho final, código mudado no Lab 1) ficam
 como estão. Planejar → validar → executar: o script recusa rodar com alteração não commitada, mostra a
 lista do que vai trazer e só aplica depois de "s"; depois faz o commit (sem push). `--sim` só mostra a lista.
 
@@ -27,6 +27,8 @@ DO_PROFESSOR = [
     "mini-erp/app/routes/ajustes.py", "mini-erp/app/static/*",
     "integrador/caso.md", "integrador/rubrica.md", "integrador/atividades.md", "integrador/README.md",
     "integrador/scripts/*", "integrador/legado/*",
+    # Trabalho final de 02/12/2026: o enunciado e a entrada dos casos são do professor; os modelos são do grupo.
+    "integrador/trabalho/README.md", "integrador/trabalho/material/*",
     "labs/*/README.md", "labs/*/codex.md", "labs/*/ticket.md", "labs/*/*.py", "labs/*/modelos/*",
     "labs/*/aceite/*", "labs/*/referencia/*", "labs/*/exemplos/*", "labs/*/perguntas.toml",
     "labs/*/descricoes/ruim.toml", "labs/*/descricoes/boa.toml",
@@ -49,7 +51,13 @@ REMOVIDOS = ["labs/lab2/checar.py", "labs/lab2/modelos/decisao.md",
              "integrador/scripts/modelos_atividade3/04-seguranca.md",
              "integrador/atividade1/saida_agente/c4.md", "integrador/atividade1/saida_agente/dependencias.md",
              "integrador/atividade1/saida_agente/regras.md", "integrador/atividade1/saida_agente/invencoes.md",
-             "tests/test_atividade1.py", "tests/test_atividade2.py", "tests/test_atividade3.py"]
+             "tests/test_atividade1.py", "tests/test_atividade2.py", "tests/test_atividade3.py",
+             # 02/12/2026: o trabalho final novo (o Plantão do SGC, em integrador/trabalho/), sem make. Os modelos do
+             # pacote (01 a 04, contribuição e uso de IA) não entram aqui: a remoção não confere se o grupo escreveu
+             # neles, e o que o grupo escreveu fica. Saem só os arquivos do professor.
+             "integrador/pacote/README.md", "integrador/scripts/trabalho.py",
+             "integrador/scripts/modelos_trabalho/02-qualidade.md", "integrador/scripts/modelos_trabalho/03-economia.md",
+             "integrador/scripts/modelos_trabalho/04-seguranca.md", "tests/test_trabalho.py"]
 
 
 def git(*args, check=True):

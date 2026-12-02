@@ -107,8 +107,8 @@ como exemplo", a conferência acha "Kong" e marca certo. Quem confere a verdade 
 
 ## No trabalho final
 
-A seção "Decisão de conhecimento" do `integrador/pacote/01-design.md` usa estes números. O `make trabalho`
-os mostra na tela: são os da demonstração do professor, ou os do grupo, se o grupo rodou o lab em casa.
+O trabalho final (`integrador/trabalho/README.md`) não usa estes números. Ele usa a mesma ideia de conferência: um
+critério escrito antes, conferido em cada resposta.
 
 ## Se algo der errado
 

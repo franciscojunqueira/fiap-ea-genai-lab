@@ -14,7 +14,8 @@ imagens, marcando onde clicar.
 
 **Quem faz o quê.** Só o **operador** (quem tem plano Claude Pro/Max ou ChatGPT Plus) e o **segundo
 assinante** do grupo abrem Codespace. Os demais integrantes fazem só o passo 1 e acompanham pela tela
-compartilhada do operador.
+compartilhada do operador. No trabalho final, quem não tem plano pode abrir o próprio Codespace e usar o
+GitHub Copilot com o plano gratuito (veja o [enunciado](../integrador/trabalho/README.md)).
 
 **Vai usar o Codex (plano ChatGPT)?** Faça aqui os passos 1 a 4 e, no passo 5, siga o
 [guia do Codex](guia_codex.md): o login e o jeito de abrir o agente são diferentes.
@@ -82,8 +83,10 @@ tela compartilhada do operador.
 | Novo terminal | botão **+** no canto do terminal | abrir um segundo terminal, por exemplo para deixar o Mini-ERP rodando |
 | Aba **PORTS** | ao lado da aba do terminal (se a janela estiver estreita, no menu **⋯** dessa barra) | abrir no navegador o que roda no Codespace (passo 7) |
 
-O painel **Chat** que abre à direita é o assistente do próprio GitHub (Copilot), não o Claude Code, e
-não é usado no curso. Pode fechá-lo no **X**: sobra espaço para o terminal.
+O painel **Chat** que abre à direita é o assistente do próprio GitHub (Copilot), e não o Claude Code. As aulas
+usam o Claude Code. No trabalho final, o Copilot no modo Agent é o caminho para quem não tem plano Claude nem
+ChatGPT (veja o [enunciado](../integrador/trabalho/README.md)). Até lá, pode fechá-lo no **X**: sobra espaço para o
+terminal.
 
 Se o terminal sumir: menu **☰ → Terminal → New Terminal** (atalho ``Ctrl+` `` com a tecla de crase, ou `Ctrl+J`
 para mostrar e esconder o painel; no Mac, `Cmd+J`).
