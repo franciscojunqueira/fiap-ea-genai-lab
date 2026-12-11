@@ -34,6 +34,12 @@ Não é aula de programação: cada comando abaixo vem com o conceito que ele mo
 - **Skill (demonstração antiga, fora da aula desde 11/12/2026):** o `skill_carregada.py` copia a skill `escrevendo-adrs` para uma pasta temporária e mostra os
   passos da sessão. O skill-creator é instalado como plugin do marketplace oficial da Anthropic
   (`claude plugin marketplace add anthropics/skills` e `claude plugin install example-skills@anthropic-agent-skills`).
+- **Skill (Demonstração 2, desde 11/12/2026):** o skill-creator vem do mesmo plugin
+  (`claude plugin marketplace add anthropics/skills` e `claude plugin install example-skills@anthropic-agent-skills`).
+  Na gravação de 11/12/2026, a conta de testes tinha dois skill-creators: o do plugin e o que já vinha na conta. O
+  agente carregou o da conta (`anthropic-skills:skill-creator`), e não o do plugin (`example-skills:skill-creator`).
+  Para saber qual foi carregado, leia o prefixo na linha da ferramenta Skill. Para usar o do plugin, peça a skill pelo
+  nome completo. As duas versões podem ter passos diferentes, e o placar pode mudar.
 - **Eval (demonstração antiga, fora da aula desde 11/12/2026):** as 10 perguntas do Lab 2 (`labs/lab2/perguntas.toml`) são conferidas pelo **script**; os casos
   de recusa de `casos.toml` (RC-12) são conferidos pelo **juiz** (`juiz.py`, um modelo com um critério
   escrito em frase). A turma acrescenta casos em `casos_turma.toml`.
