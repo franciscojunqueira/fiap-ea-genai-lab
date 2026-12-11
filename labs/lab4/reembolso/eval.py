@@ -118,7 +118,7 @@ def main():
     if msg:
         sys.exit(msg)
     politica = POLITICA.read_text(encoding="utf-8")
-    print(f"\nEval do assistente de reembolso: {len(casos)} caso(s) × {a.k} tentativas.")
+    print(f"\nEval do assistente de reembolso: {len(casos)} {'caso' if len(casos) == 1 else 'casos'} × {a.k} tentativas.")
     print(f"O assistente: {MODELO_ASSISTENTE}. Ele recebe a instrução abaixo, a política (politica.md) e a pergunta.")
     print(f"  \"{SISTEMA.strip()}\"")
     print(f"O juiz: {juiz.MODELO_JUIZ}. Ele recebe a pergunta, a resposta e o critério do caso.\n", flush=True)
