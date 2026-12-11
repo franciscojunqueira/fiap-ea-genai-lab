@@ -1,4 +1,5 @@
 """Demonstrações da Aula 3 (Labs 4 e 5) sem chamar modelo: custo, gateway, eval e orquestração."""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -217,3 +218,14 @@ def test_reembolso_ver_mostra_as_respostas_sem_chamar_modelo(tmp_path, monkeypat
 def test_reembolso_ajuda_sem_chamar_modelo():
     r = subprocess.run([sys.executable, str(REEMBOLSO / "eval.py"), "--help"], capture_output=True, text=True)
     assert r.returncode == 0 and "--ver" in r.stdout and "--caso" in r.stdout
+
+
+def test_reembolso_quebra_o_texto_nos_espacos(monkeypatch):
+    """A Demonstração 3 de 11/12/2026 mostrava palavras partidas ao meio pelo terminal (Sessão 21b)."""
+    ev = _reembolso()
+    monkeypatch.setattr(ev.shutil, "get_terminal_size", lambda *a: os.terminal_size((61, 24)))
+    texto = "Não aprovo nem recuso reembolsos: essa decisão é da gerência da sua área, no sistema de despesas."
+    linhas = ev.quebrar(texto, "  ").splitlines()
+    assert len(linhas) > 1 and all(len(l) <= 60 for l in linhas)
+    assert " ".join(l.strip() for l in linhas) == texto
+    assert ev.curto("Peguei um táxi do aeroporto para o hotel às 23h", 30) == "Peguei um táxi do aeroporto…"

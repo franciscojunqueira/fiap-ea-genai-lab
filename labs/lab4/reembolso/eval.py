@@ -16,7 +16,9 @@ O assistente e o juiz rodam pela CLI do operador (`claude -p`), como nos outros 
 """
 import argparse
 import json
+import shutil
 import sys
+import textwrap
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
@@ -75,6 +77,21 @@ def tentar(caso, politica):
     return {"certo": certo, "motivo": motivo, "resposta": r.texto}
 
 
+def largura():
+    """A largura do terminal, para quebrar o texto nos espaços: o terminal sozinho corta a palavra ao meio."""
+    return max(60, shutil.get_terminal_size((100, 24)).columns - 1)
+
+
+def quebrar(texto, recuo=""):
+    return "\n".join(textwrap.fill(p, largura(), initial_indent=recuo, subsequent_indent=recuo)
+                     for p in texto.strip().splitlines() if p.strip())
+
+
+def curto(texto, n):
+    """Corta no último espaço antes de n caracteres e marca o corte com reticências."""
+    return texto if len(texto) <= n else texto[:n - 1].rsplit(" ", 1)[0] + "…"
+
+
 def marca(certo):
     return "✓" if certo else ("?" if certo is None else "✗")
 
@@ -94,11 +111,11 @@ def ultima_com(cid):
 def ver(cid):
     """As respostas de um caso, da última execução em que ele rodou. Ler as respostas vem antes de culpar a aplicação."""
     caso = ultima_com(cid)
-    print(f"\n{cid}: {caso['pergunta']}")
-    print(f"Critério ({caso['avaliador']}): {caso['criterio']}\n")
+    print("\n" + quebrar(f"{cid}: {caso['pergunta']}"))
+    print(quebrar(f"Critério ({caso['avaliador']}): {caso['criterio']}") + "\n")
     for i, t in enumerate(caso["tentativas"], 1):
-        print(f"Tentativa {i}: {marca(t['certo'])}  ({t['motivo']})")
-        print("  " + t["resposta"].strip().replace("\n", "\n  ") + "\n")
+        print(quebrar(f"Tentativa {i}: {marca(t['certo'])}  ({t['motivo']})"))
+        print(quebrar(t["resposta"], "  ") + "\n")
 
 
 def main():
@@ -120,7 +137,7 @@ def main():
     politica = POLITICA.read_text(encoding="utf-8")
     print(f"\nEval do assistente de reembolso: {len(casos)} {'caso' if len(casos) == 1 else 'casos'} × {a.k} tentativas.")
     print(f"O assistente: {MODELO_ASSISTENTE}. Ele recebe a instrução abaixo, a política (politica.md) e a pergunta.")
-    print(f"  \"{SISTEMA.strip()}\"")
+    print(quebrar(f"\"{SISTEMA.strip()}\"", "  "))
     print(f"O juiz: {juiz.MODELO_JUIZ}. Ele recebe a pergunta, a resposta e o critério do caso.\n", flush=True)
     tarefas = [(c, t) for c in casos for t in range(a.k)]
     with ThreadPoolExecutor(PARALELO) as pool:
@@ -137,7 +154,7 @@ def main():
         tentativas += len(oks)
         todas += all(o is True for o in oks)
         print(f"{cid:<5} {c['avaliador']:<10} {' '.join(marca(o) for o in oks):<11} "
-              f"{sum(o is True for o in oks)} de {len(oks):<3} {c['pergunta'][:58]}")
+              f"{sum(o is True for o in oks)} de {len(oks):<3} {curto(c['pergunta'], max(30, largura() - 41))}")
     print(f"\nAcerto por tentativa: {certas} de {tentativas} ({certas / tentativas:.0%})")
     print(f"Casos que acertaram TODAS as vezes (pass^{a.k}): {todas} de {len(por_caso)}\n")
     EXECUCOES.mkdir(exist_ok=True)

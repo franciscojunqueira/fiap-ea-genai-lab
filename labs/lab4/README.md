@@ -8,8 +8,10 @@
 >
 > **Desde 11/12/2026, as Demonstrações 2 e 3 são outras.** Na 2, o professor pede ao skill-creator a skill
 > `conferindo-adr`, que confere um ADR com 4 perguntas de sim ou não, e o skill-creator a testa nos 3 ADRs de
-> `orquestracao/adrs/`, com a skill e sem ela. Na 3, a eval de um assistente de reembolso fictício, na pasta
-> `reembolso/` (veja "A eval do assistente de reembolso", abaixo). Os comandos `make lab4-skill`, `lab4-eval` e
+> `orquestracao/adrs/`, com a skill e sem ela. O teste roda numa pasta à parte, só com os 3 ADRs e o
+> `integrador/caso.md`, sem outra skill: nesta cópia, a `escrevendo-adrs` traz duas das 4 perguntas, e o teste sem a
+> skill não ficaria limpo. A skill nova fica num rascunho e só vai para `.claude/skills` depois dos testes. Na 3, a
+> eval de um assistente de reembolso fictício, na pasta `reembolso/` (veja "A eval do assistente de reembolso", abaixo). Os comandos `make lab4-skill`, `lab4-eval` e
 > `lab4-juiz` ficam para quem quiser rever as versões anteriores.
 
 **Na Aula 3, este lab é uma demonstração do professor.** Os grupos não rodam nada em aula: acompanham a
