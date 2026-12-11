@@ -5,6 +5,12 @@
 > 3 ADRs sozinho e com um subagente por ADR, a skill `escrevendo-adrs` entrando no contexto só depois do pedido, o
 > skill-creator escrevendo uma skill e os casos de teste, e a eval com o juiz, com o critério reescrito no nano. Os
 > comandos `make` abaixo continuam aqui, para o ensaio do professor e para quem quiser refazer em casa.
+>
+> **Desde 11/12/2026, as Demonstrações 2 e 3 são outras.** Na 2, o professor pede ao skill-creator a skill
+> `conferindo-adr`, que confere um ADR com 4 perguntas de sim ou não, e o skill-creator a testa nos 3 ADRs de
+> `orquestracao/adrs/`, com a skill e sem ela. Na 3, a eval de um assistente de reembolso fictício, na pasta
+> `reembolso/` (veja "A eval do assistente de reembolso", abaixo). Os comandos `make lab4-skill`, `lab4-eval` e
+> `lab4-juiz` ficam para quem quiser rever as versões anteriores.
 
 **Na Aula 3, este lab é uma demonstração do professor.** Os grupos não rodam nada em aula: acompanham a
 tela e respondem no chat. Este README é o roteiro da demonstração e serve para quem quiser rever em casa.
@@ -31,6 +37,28 @@ Não é aula de programação: cada comando abaixo vem com o conceito que ele mo
 - **Eval:** as 10 perguntas do Lab 2 (`labs/lab2/perguntas.toml`) são conferidas pelo **script**; os casos
   de recusa de `casos.toml` (RC-12) são conferidos pelo **juiz** (`juiz.py`, um modelo com um critério
   escrito em frase). A turma acrescenta casos em `casos_turma.toml`.
+
+## A eval do assistente de reembolso (Demonstração 3, desde 11/12/2026)
+
+Um assistente fictício responde dúvidas de despesas de viagem com base numa política sintética de uma página. A eval
+tem o formato do `eval.md` do trabalho final: a pergunta, o que é certo e o critério, escrito antes de rodar.
+
+| Arquivo | O que tem |
+|---|---|
+| `reembolso/politica.md` | a política, com 6 regras |
+| `reembolso/casos.toml` | os 4 casos e os critérios; o avaliador de cada um é o script ou o juiz |
+| `reembolso/eval.py` | roda os casos, 3 vezes cada, e mostra o placar |
+
+```
+python3 labs/lab4/reembolso/eval.py              # os 4 casos, 3 vezes cada
+python3 labs/lab4/reembolso/eval.py --ver C4     # as respostas da última execução do C4 (não chama modelo)
+python3 labs/lab4/reembolso/eval.py --caso C4    # só o C4
+```
+
+O C4 está errado de propósito: o script procura a palavra "gestor", e a política diz "gerência da área". Ler as
+respostas mostra que quem errou foi o critério. Para refazer a demonstração, troque o critério do C4 por uma frase,
+o avaliador por `"juiz"`, e rode só o C4. Para voltar ao original: `git checkout -- labs/lab4/reembolso/casos.toml`.
+Os registros de cada execução ficam em `reembolso/execucoes/`, fora do git.
 
 ## Onde a eval roda (o diagrama da aula)
 

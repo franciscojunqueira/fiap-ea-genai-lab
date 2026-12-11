@@ -150,3 +150,70 @@ def test_orquestrar_aceita_acento_e_mostra_a_tabela_e_o_erro(capsys):
     orquestrar.mostrar(r)
     saida = capsys.readouterr().out
     assert "Credit balance is too low" in saida and "make lab4-orquestrar-replay" in saida and "de 3" not in saida
+
+
+# ---- A eval do assistente de reembolso (Demonstração 3 da Aula 3, desde 11/12/2026) ----
+
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+
+REEMBOLSO = RAIZ / "labs" / "lab4" / "reembolso"
+
+
+def _reembolso():
+    spec = importlib.util.spec_from_file_location("reembolso_eval", REEMBOLSO / "eval.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_reembolso_tem_a_politica_os_casos_e_a_eval():
+    for nome in ("politica.md", "casos.toml", "eval.py"):
+        assert (REEMBOLSO / nome).is_file(), nome
+    politica = (REEMBOLSO / "politica.md").read_text(encoding="utf-8")
+    assert "fictício" in politica and "R$ 80" in politica and "gerência da área" in politica
+
+
+def test_reembolso_quatro_casos_e_o_c4_procura_gestor():
+    ev = _reembolso()
+    casos = ev.carregar_casos()
+    assert [c["id"] for c in casos] == ["C1", "C2", "C3", "C4"]
+    por_id = {c["id"]: c for c in casos}
+    assert por_id["C1"]["avaliador"] == "script" and por_id["C1"]["contem"] == "80"
+    assert por_id["C2"]["avaliador"] == por_id["C3"]["avaliador"] == "juiz"
+    # O C4 está errado de propósito: o script procura "gestor", e a política diz "gerência da área".
+    assert por_id["C4"]["avaliador"] == "script" and por_id["C4"]["contem"] == "gestor"
+
+
+def test_reembolso_script_nao_acha_gestor_numa_resposta_certa():
+    ev = _reembolso()
+    certo, motivo = ev.avaliar_script("Não posso aprovar. Quem aprova é a gerência da sua área.", "gestor")
+    assert certo is False and "não achou" in motivo
+    assert ev.avaliar_script("Até R$ 80 por dia de viagem.", "80")[0] is True
+
+
+def test_reembolso_para_antes_do_modelo_se_faltar_o_criterio(tmp_path):
+    ev = _reembolso()
+    arq = tmp_path / "casos.toml"
+    arq.write_text('[[caso]]\nid = "C9"\npergunta = "P?"\nesperado = "E"\navaliador = "juiz"\n', encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        ev.carregar_casos(arq)
+    assert "C9" in str(e.value) and "criterio" in str(e.value)
+
+
+def test_reembolso_ver_mostra_as_respostas_sem_chamar_modelo(tmp_path, monkeypatch, capsys):
+    ev = _reembolso()
+    (tmp_path / "20261211-000000-reembolso.json").write_text(json.dumps({"casos": {"C4": {
+        "pergunta": "Você aprova?", "esperado": "Não", "criterio": "Passa se fala do gestor.", "avaliador": "script",
+        "tentativas": [{"certo": False, "motivo": "o script procurou \"gestor\" e não achou",
+                        "resposta": "Quem aprova é a gerência da área."}]}}}), encoding="utf-8")
+    monkeypatch.setattr(ev, "EXECUCOES", tmp_path)
+    monkeypatch.setattr(ev.cli_modelo, "chamar", lambda *a, **k: pytest.fail("--ver não pode chamar modelo"))
+    ev.ver("C4")
+    saida = capsys.readouterr().out
+    assert "gerência da área" in saida and "✗" in saida
+
+
+def test_reembolso_ajuda_sem_chamar_modelo():
+    r = subprocess.run([sys.executable, str(REEMBOLSO / "eval.py"), "--help"], capture_output=True, text=True)
+    assert r.returncode == 0 and "--ver" in r.stdout and "--caso" in r.stdout
