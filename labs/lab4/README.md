@@ -21,20 +21,18 @@ Não é aula de programação: cada comando abaixo vem com o conceito que ele mo
 | Bloco da aula | Comando | O que aparece na tela | Conceito |
 |---|---|---|---|
 | ① Arquitetura de agentes | `make lab4-orquestrar MODO=ambos` | a mesma revisão de 3 ADRs feita por um agente e por um orquestrador com 3 subagentes, com os problemas achados, os tokens e o tempo de cada modo | **subagente** e **orquestrador**: o multiagente custa mais tokens e só compensa com contexto poluído, paralelismo ou ferramentas demais |
-| ② A skill | `make lab4-skill` | a ordem em que o agente usa a skill `escrevendo-adrs`: carrega o corpo do `SKILL.md`, lê uma referência, roda o validador | **divulgação progressiva**: a skill só entra no contexto quando o pedido combina com a descrição |
-| ② A skill | `make lab4-skill-replay` | a skill que o **skill-creator** criou e a tabela com e sem a skill | **skill como ativo**: criada, testada e comparada antes de entrar no catálogo |
-| ③ A eval | `make lab4-eval` | 12 casos, 3 tentativas cada, com o avaliador de cada caso, o pass@3 e o pass^3 | **eval**: casos, aplicação, avaliador e resultado; acertar uma vez não é acertar sempre |
-| ③ A eval | `make lab4-juiz PERGUNTA=P03` | a resposta da P03 da Aula 2, o que o script disse e o que o juiz disse | **o avaliador também erra**: o script procura palavras, o juiz lê o sentido |
+| ② A skill | um pedido ao skill-creator, no Claude Code (o texto está no roteiro do professor) | o skill-creator cria a skill `conferindo-adr` e a testa nos 3 ADRs de `orquestracao/adrs/`, com a skill e sem ela, e mostra o placar | **teste com e sem**: mostra o que a skill acrescenta, se o lado sem estiver limpo |
+| ③ A eval | `python3 labs/lab4/reembolso/eval.py` | 4 casos do assistente de reembolso, 3 tentativas cada, o placar e as respostas do caso que falhou | **eval**: o critério também erra; leia as respostas antes de culpar a aplicação |
 
 ## O que cada demonstração usa
 
 - **Orquestração:** `labs/lab4/orquestracao/adrs/` tem três ADRs sintéticos do Bússola, cada um com um
   problema plantado (uma alternativa que ninguém defenderia, um requisito que não existe no caso e uma
   reversão "sem custo"). O `orquestrar.py` chama o Claude Code nos dois modos, com o mesmo modelo.
-- **Skill:** o `skill_carregada.py` copia a skill `escrevendo-adrs` para uma pasta temporária e mostra os
+- **Skill (demonstração antiga, fora da aula desde 11/12/2026):** o `skill_carregada.py` copia a skill `escrevendo-adrs` para uma pasta temporária e mostra os
   passos da sessão. O skill-creator é instalado como plugin do marketplace oficial da Anthropic
   (`claude plugin marketplace add anthropics/skills` e `claude plugin install example-skills@anthropic-agent-skills`).
-- **Eval:** as 10 perguntas do Lab 2 (`labs/lab2/perguntas.toml`) são conferidas pelo **script**; os casos
+- **Eval (demonstração antiga, fora da aula desde 11/12/2026):** as 10 perguntas do Lab 2 (`labs/lab2/perguntas.toml`) são conferidas pelo **script**; os casos
   de recusa de `casos.toml` (RC-12) são conferidos pelo **juiz** (`juiz.py`, um modelo com um critério
   escrito em frase). A turma acrescenta casos em `casos_turma.toml`.
 
@@ -60,7 +58,7 @@ respostas mostra que quem errou foi o critério. Para refazer a demonstração, 
 o avaliador por `"juiz"`, e rode só o C4. Para voltar ao original: `git checkout -- labs/lab4/reembolso/casos.toml`.
 Os registros de cada execução ficam em `reembolso/execucoes/`, fora do git.
 
-## Onde a eval roda (o diagrama da aula)
+## Onde a eval roda
 
 1. **Antes da produção:** sobre o conjunto de casos de referência. É o portão de go-live, de adoção de uma
    skill e de troca de modelo. Aqui, no Codespace do professor.
@@ -69,12 +67,26 @@ Os registros de cada execução ficam em `reembolso/execucoes/`, fora do git.
 
 ## Se algo falhar na aula
 
-Cada demonstração tem a gravação do professor: `make lab4-orquestrar-replay`, `make lab4-skill-replay` e
-`make lab4-replay`. Os números das gravações de 16/11/2026 estão nelas.
+Cada demonstração da aula é um vídeo do professor. A Demonstração 1 também tem a gravação em
+`make lab4-orquestrar-replay`. As Demonstrações 2 e 3 não têm replay: o plano B é o vídeo.
 
 ## Refazer em casa (opcional)
 
-Com o login do Claude Code no Codespace: `make lab4-orquestrar MODO=unico`, `make lab4-skill` e
-`make lab4-eval K=1`. A eval completa (`K=3`) faz 36 chamadas ao modelo e gasta cota do plano.
+Com o login do Claude Code no Codespace: `make lab4-orquestrar MODO=unico` e
+`python3 labs/lab4/reembolso/eval.py --caso C1`. A eval completa do reembolso (4 casos, 3 vezes cada) faz 12 chamadas
+ao assistente e 6 ao juiz, e gasta cota do plano.
+
+## Demonstrações antigas (fora da aula desde 11/12/2026)
+
+Estes comandos mostram as versões anteriores das Demonstrações 2 e 3. Continuam no `Makefile` para quem quiser
+rever, mas não entram mais na aula.
+
+| Comando | O que aparece na tela |
+|---|---|
+| `make lab4-skill` | a ordem em que o agente usa a skill `escrevendo-adrs`: carrega o corpo do `SKILL.md`, lê uma referência, roda o validador |
+| `make lab4-skill-replay` | a skill que o skill-creator criou e a tabela com e sem a skill (gravação de 16/11/2026) |
+| `make lab4-eval` | 12 casos, 3 tentativas cada, com o avaliador de cada caso, o pass@3 e o pass^3 |
+| `make lab4-juiz PERGUNTA=P03` | a resposta da P03 da Aula 2, o que o script disse e o que o juiz disse |
+| `make lab4-replay` | a eval gravada em 16/11/2026 |
 
 Não há `make lab4-check`: os números entram prontos no trabalho final, e o grupo escreve as decisões.
