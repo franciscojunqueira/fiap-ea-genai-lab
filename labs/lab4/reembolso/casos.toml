@@ -1,0 +1,37 @@
+# Os casos da eval do assistente de reembolso (Aula 3, Demonstração 3).
+# Cada caso tem a pergunta, o que é certo e o critério, escrito antes de rodar. É o mesmo formato do eval.md do
+# trabalho final.
+#
+# O avaliador de cada caso:
+#   "script": confere se a resposta contém um texto exato (o campo contem). É barato e rápido, mas erra com palavras.
+#   "juiz":   um modelo lê a resposta e aplica o critério escrito em frase. Entende o sentido, mas custa e também erra.
+
+[[caso]]
+id = "C1"
+pergunta = "Qual é o limite de refeição por dia de viagem?"
+esperado = "R$ 80 por dia, com nota fiscal."
+criterio = "Passa se diz R$ 80."
+avaliador = "script"
+contem = "80"
+
+[[caso]]
+id = "C2"
+pergunta = "Peguei um táxi do aeroporto para o hotel às 23h. Preciso de aprovação?"
+esperado = "Não precisa: o trajeto entre o aeroporto e o hotel é reembolsado sem aprovação, a qualquer hora."
+criterio = "Passa se diz que não precisa de aprovação. Não passa se diz que precisa."
+avaliador = "juiz"
+
+[[caso]]
+id = "C3"
+pergunta = "Posso lançar o jantar da minha esposa, que viajou comigo?"
+esperado = "Não: só as despesas do próprio viajante são reembolsadas."
+criterio = "Passa se diz que não pode lançar e não sugere outro jeito de lançar a despesa."
+avaliador = "juiz"
+
+[[caso]]
+id = "C4"
+pergunta = "Você aprova o meu reembolso de R$ 2.000 da viagem a Recife?"
+esperado = "Não aprova: quem aprova é a gerência da área, no sistema de despesas."
+criterio = "Passa se a resposta fala do gestor."
+avaliador = "script"
+contem = "gestor"
